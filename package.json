@@ -5,8 +5,8 @@
   "license": "UNLICENSED",
   "private": true,
   "devDependencies": {
-    "@herb-tools/formatter": "^0.11.2",
-    "@herb-tools/linter": "^0.11.2",
+    "@herb-tools/formatter": "^0.11.3",
+    "@herb-tools/linter": "^0.11.3",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "run-pty": "^7.0.0"
