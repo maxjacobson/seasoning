@@ -8,7 +8,7 @@
     "@herb-tools/formatter": "^0.11.2",
     "@herb-tools/linter": "^0.11.2",
     "playwright": "^1.65.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "run-pty": "^7.0.0"
   },
   "scripts": {
