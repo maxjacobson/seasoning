@@ -9,7 +9,7 @@
     "@herb-tools/linter": "^0.11.3",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",
-    "run-pty": "^7.0.0"
+    "run-pty": "^7.0.1"
   },
   "scripts": {
     "playwright:install": "playwright install",
