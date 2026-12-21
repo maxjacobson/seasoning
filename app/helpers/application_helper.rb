@@ -4,6 +4,11 @@ module ApplicationHelper
     Kramdown::Document.new(text, input: "GFM").to_html
   end
 
+  def render_markdown_file(file)
+    # rubocop:disable-next Rails/OutputSafety -- we'll only render trusted files
+    Rails.root.join(file).read.then { |text| markdown_to_html(text) }.then { |html| auto_link(html) }.html_safe
+  end
+
   def seen_current_season_message(human, season)
     my_season = MySeason.find_by(human:, season:)
     denominator = season.episodes.count
