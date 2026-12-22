@@ -15,6 +15,7 @@ class HumansController < ApplicationController
 
     if human.save
       session[:human_id] = human.id
+      magic_link.destroy!
       redirect_to root_path, notice: "Signed up! Welcome."
     else
       @magic_link = magic_link

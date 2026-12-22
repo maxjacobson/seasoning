@@ -31,3 +31,14 @@ module ActiveSupport
     # Add more helper methods to be used by all tests here...
   end
 end
+
+module ActionDispatch
+  # Helpers for tests that make requests without a browser
+  class IntegrationTest
+    def submit_form(method, path, headers: {}, **params)
+      token = css_select("form[action='#{path}'] input[name='authenticity_token']").first["value"]
+
+      public_send(method, path, params: params.merge(authenticity_token: token), headers: headers)
+    end
+  end
+end
