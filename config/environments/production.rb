@@ -16,6 +16,12 @@ Rails.application.configure do
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
 
+  # Only answer requests for this site's own names. Anything else gets a 403
+  # before the app runs, so a made-up Host header can't be used to poison
+  # cache links or password reset emails. `localhost` is allowed for poking at
+  # the app from the server itself; visiting by its local IP address is not.
+  config.hosts = ["seasoning.tv", "www.seasoning.tv", "localhost"]
+
   # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
   # or in config/master.key. This key is used to decrypt credentials (and other encrypted files).
   # config.require_master_key = true
