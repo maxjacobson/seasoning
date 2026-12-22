@@ -18,6 +18,11 @@ class ApplicationController < ActionController::Base
     raise AuthenticationRequired if current_human.blank?
   end
 
+  def sign_in(human)
+    reset_session
+    session[:human_id] = human.id
+  end
+
   def redirect_apex_domain
     return unless request.host == "seasoning.tv"
 
