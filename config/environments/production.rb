@@ -31,9 +31,12 @@ Rails.application.configure do
   # config.action_dispatch.x_sendfile_header = 'X-Sendfile' # for Apache
   # config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect' # for NGINX
 
-  # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # SSL is handled by Cloudflare; origin receives plain HTTP from the tunnel
-  config.force_ssl = false
+  # SSL is terminated by Cloudflare and the origin receives plain HTTP from the tunnel, so treat
+  # every request as having arrived over HTTPS. That way force_ssl never redirects, and only adds
+  # Strict-Transport-Security and marks cookies as secure.
+  config.assume_ssl = true
+  config.force_ssl = true
+  config.ssl_options = { hsts: { subdomains: false } }
 
   # Include generic and useful information about system operation, but avoid logging too much
   # information to avoid inadvertent exposure of personally identifiable information (PII).
