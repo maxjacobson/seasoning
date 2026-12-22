@@ -6,9 +6,9 @@ class SeasonReviewsController < ApplicationController
     season = show.seasons.find_by!(slug: params.expect(:season_slug))
     viewing = params[:viewing]&.to_i || 1
 
-    @review = SeasonReview.find_by!(author: author, season: season, viewing: viewing)
+    @review = SeasonReview.viewable_by(current_human).find_by!(author: author, season: season, viewing: viewing)
 
-    authorize! { SeasonReview.viewable_by(current_human).exists?(id: @review.id) }
+    authorize! { true } # the lookup above only finds reviews this visitor is allowed to see
 
     @show = show
     @season = season
