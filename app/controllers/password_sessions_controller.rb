@@ -11,9 +11,9 @@ class PasswordSessionsController < ApplicationController
   def create
     authorize! { true }
 
-    human = Human.find_by(email: params[:email]&.strip&.downcase)
+    human = Human.authenticate_by(email: params[:email].to_s, password: params[:password].to_s)
 
-    if human&.authenticate(params[:password])
+    if human
       sign_in(human)
       redirect_to root_path, notice: "Signed in! Welcome back."
     else
