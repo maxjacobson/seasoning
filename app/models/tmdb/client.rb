@@ -42,7 +42,16 @@ module TMDB
       uri.path += path
       params["api_key"] = ENV.fetch("TMDB_API_KEY")
       uri.query = URI.encode_www_form(params)
-      response = Net::HTTP.get_response(uri)
+      response = Net::HTTP.start(
+        uri.host,
+        uri.port,
+        use_ssl: true,
+        open_timeout: 5,
+        read_timeout: 10,
+        write_timeout: 10
+      ) do |http|
+        http.get(uri.request_uri)
+      end
 
       raise NotFound, response.inspect if response.is_a?(Net::HTTPNotFound)
       raise response.inspect unless response.is_a?(Net::HTTPSuccess)
