@@ -34,7 +34,7 @@ class ApplicationController < ActionController::Base
   def redirect_apex_domain
     return unless request.host == "seasoning.tv"
 
-    redirect_to("#{request.protocol}www.seasoning.tv#{request.fullpath}", status: :found)
+    redirect_to("#{request.protocol}www.seasoning.tv#{request.fullpath}", status: :found, allow_other_host: true)
   end
 
   def authorize!
