@@ -43,6 +43,7 @@ class PasswordManagementTest < ApplicationSystemTestCase
 
     click_on "Change password"
 
+    fill_in "Current password", with: "old-password-here-long"
     fill_in "New password", with: "new-password-here-long"
     fill_in "Confirm new password", with: "new-password-here-long"
     click_on "Save password"
@@ -53,6 +54,46 @@ class PasswordManagementTest < ApplicationSystemTestCase
 
     assert human.authenticate("new-password-here-long")
     assert_not human.authenticate("old-password-here-long")
+  end
+
+  test "changing existing password requires the current password" do
+    human = Human.create!(
+      handle: "haley",
+      email: "haley@example.com",
+      password: "old-password-here-long",
+      password_confirmation: "old-password-here-long"
+    )
+    magic_link = MagicLink.create!(email: human.email)
+
+    visit redeem_magic_link_path(magic_link.token)
+
+    click_on "Settings"
+    click_on "Change password"
+
+    fill_in "Current password", with: "not-the-current-password"
+    fill_in "New password", with: "new-password-here-long"
+    fill_in "Confirm new password", with: "new-password-here-long"
+    click_on "Save password"
+
+    assert_content "Current password is incorrect"
+
+    human.reload
+
+    assert human.authenticate("old-password-here-long")
+    assert_not human.authenticate("new-password-here-long")
+  end
+
+  test "setting a first password does not ask for a current password" do
+    human = Human.create!(handle: "bosworth", email: "bosworth@example.com")
+    magic_link = MagicLink.create!(email: human.email)
+
+    visit redeem_magic_link_path(magic_link.token)
+
+    click_on "Settings"
+    click_on "Set password"
+
+    assert_content "New password"
+    assert_no_content "Current password"
   end
 
   test "password edit page has cancel link" do
