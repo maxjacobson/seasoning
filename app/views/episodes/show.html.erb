@@ -30,7 +30,7 @@
                       method: @my_season.episode_watched?(@episode.episode_number) ? :delete : :post do |f| %>
           <%= f.check_box :watched,
                           checked: @my_season.episode_watched?(@episode.episode_number),
-                          onchange: "this.form.requestSubmit()" %>
+                          data: { auto_submit: true } %>
         <% end %>
       </div>
     <% end %>
