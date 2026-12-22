@@ -4,6 +4,7 @@ As mentioned on [the credits page](/credits), this whole thing is open source, s
 
 But here's some highlights of when things happened.
 
+1. **December 22, 2026** — Changing your password now signs you out everywhere else: when you set or change a password, any other browser or device that was signed in to your account has to sign in again, while the one you made the change from stays signed in. So if you change your password because you think someone else got into your account, they are locked out. If you have a password, you will need to sign in once more after this update
 1. **December 22, 2026** — Changing your password now asks for your current one: if you already have a password, the change password page has a "Current password" field, and the change is only saved when it matches. Setting a password for the first time works as before
 1. **December 22, 2026** — Tighter rules for formatting in reviews and notes to self: Markdown still works for headings, lists, links, quotes, tables, and code, but embedded images and raw HTML styling are no longer displayed. An embedded image could be used to quietly track who reads a review
 1. **December 22, 2026** — Magic links now work only once: after a link from your email has signed you in or created your account, it stops working, so it can't be reused by someone who later finds it in your browser history. Links you haven't used still expire after 30 minutes

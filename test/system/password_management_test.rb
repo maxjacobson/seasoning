@@ -96,6 +96,74 @@ class PasswordManagementTest < ApplicationSystemTestCase
     assert_no_content "Current password"
   end
 
+  test "changing the password signs out other browsers but not this one" do
+    human = Human.create!(
+      handle: "haley",
+      email: "haley@example.com",
+      password: "old-password-here-long",
+      password_confirmation: "old-password-here-long"
+    )
+
+    using_session("other browser") do
+      visit redeem_magic_link_path(MagicLink.create!(email: human.email).token)
+
+      assert_content "Signed in! Welcome back."
+    end
+
+    visit redeem_magic_link_path(MagicLink.create!(email: human.email).token)
+
+    click_on "Settings"
+    click_on "Change password"
+
+    fill_in "Current password", with: "old-password-here-long"
+    fill_in "New password", with: "new-password-here-long"
+    fill_in "Confirm new password", with: "new-password-here-long"
+    click_on "Save password"
+
+    assert_content "Password saved!"
+
+    visit shows_path
+
+    assert_content "No shows yet"
+
+    using_session("other browser") do
+      visit shows_path
+
+      assert_content "Please sign in to continue."
+    end
+  end
+
+  test "setting a first password signs out other browsers but not this one" do
+    human = Human.create!(handle: "bosworth", email: "bosworth@example.com")
+
+    using_session("other browser") do
+      visit redeem_magic_link_path(MagicLink.create!(email: human.email).token)
+
+      assert_content "Signed in! Welcome back."
+    end
+
+    visit redeem_magic_link_path(MagicLink.create!(email: human.email).token)
+
+    click_on "Settings"
+    click_on "Set password"
+
+    fill_in "New password", with: "cardiff-electric-1983"
+    fill_in "Confirm new password", with: "cardiff-electric-1983"
+    click_on "Save password"
+
+    assert_content "Password saved!"
+
+    visit shows_path
+
+    assert_content "No shows yet"
+
+    using_session("other browser") do
+      visit shows_path
+
+      assert_content "Please sign in to continue."
+    end
+  end
+
   test "password edit page has cancel link" do
     human = Human.create!(handle: "donna", email: "donna@example.com")
     magic_link = MagicLink.create!(email: human.email)
