@@ -6,6 +6,7 @@ PATH="node_modules/.bin:$PATH"
 
 set -x
 
+eslint --fix .
 prettier --write .
 bin/rubocop --autocorrect-all
 herb-format .

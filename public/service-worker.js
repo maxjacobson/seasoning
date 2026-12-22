@@ -29,7 +29,9 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.mode !== "navigate") return;
+  if (event.request.mode !== "navigate") {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request).catch(() => caches.match(OFFLINE_URL)),
