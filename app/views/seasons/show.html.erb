@@ -28,7 +28,7 @@
                         class: "checkbox-row" do |f| %>
             <%= f.check_box :skipped,
                             checked: @my_season.skipped?,
-                            onchange: "this.form.requestSubmit()" %>
+                            data: { auto_submit: true } %>
 
             <%= f.label :skipped, "Skip this season", class: "checkbox-row__label" %>
           <% end %>
@@ -93,7 +93,7 @@
                       <%= f.check_box :watched,
                                       checked: @my_season.episode_watched?(episode.episode_number),
                                       disabled: @my_season.skipped?,
-                                      onchange: "this.form.requestSubmit()" %>
+                                      data: { auto_submit: true } %>
                     <% end %>
                   </td>
                 <% end %>
