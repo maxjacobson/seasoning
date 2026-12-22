@@ -4,6 +4,7 @@ As mentioned on [the credits page](/credits), this whole thing is open source, s
 
 But here's some highlights of when things happened.
 
+1. **December 22, 2026** — Changing your password now asks for your current one: if you already have a password, the change password page has a "Current password" field, and the change is only saved when it matches. Setting a password for the first time works as before
 1. **December 22, 2026** — Tighter rules for formatting in reviews and notes to self: Markdown still works for headings, lists, links, quotes, tables, and code, but embedded images and raw HTML styling are no longer displayed. An embedded image could be used to quietly track who reads a review
 1. **December 22, 2026** — Magic links now work only once: after a link from your email has signed you in or created your account, it stops working, so it can't be reused by someone who later finds it in your browser history. Links you haven't used still expire after 30 minutes
 1. **November 24, 2026** — Control episode availability with a 7-day window: the per-show "available same day" checkbox is now a number from -3 to 3, so a show's episodes can show as available up to 3 days before their air date (like shows that drop early) or up to 3 days after (like shows that arrive in the US late). 0 means available on the air date, and existing "day after" settings became +1
