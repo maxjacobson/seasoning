@@ -21,6 +21,7 @@ class ApplicationController < ActionController::Base
   def sign_in(human)
     reset_session
     session[:human_id] = human.id
+    session[:password_salt] = human.password_salt
   end
 
   def client_ip
@@ -50,7 +51,8 @@ class ApplicationController < ActionController::Base
   def current_human
     return @current_human if defined?(@current_human)
 
-    @current_human = Human.find_by(id: session[:human_id])
+    human = Human.find_by(id: session[:human_id])
+    @current_human = human&.password_salt == session[:password_salt] ? human : nil
   end
 
   helper_method :current_human

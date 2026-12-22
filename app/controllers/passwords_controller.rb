@@ -15,6 +15,7 @@ class PasswordsController < ApplicationController
       current_human.errors.add(:base, "Current password is incorrect")
       render :edit, status: :unprocessable_content
     elsif current_human.update(password_params)
+      sign_in(current_human)
       redirect_to settings_path, notice: "Password saved!"
     else
       render :edit, status: :unprocessable_content
