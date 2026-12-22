@@ -1,4 +1,5 @@
 require "test_helper"
+require "rails_autolink/helpers"
 
 class ApplicationHelperTest < ActionView::TestCase
   test "markdown_to_html converts basic markdown" do
