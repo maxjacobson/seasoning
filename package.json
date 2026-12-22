@@ -4,9 +4,13 @@
   "repository": "github:maxjacobson/seasoning",
   "license": "UNLICENSED",
   "private": true,
+  "type": "module",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@herb-tools/formatter": "^0.11.3",
     "@herb-tools/linter": "^0.11.3",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "playwright": "^1.66.0",
     "prettier": "^3.10.3",
     "run-pty": "^7.0.1"

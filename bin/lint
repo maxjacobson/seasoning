@@ -9,6 +9,7 @@ PATH="node_modules/.bin:$PATH"
 set -x
 
 prettier --check .
+eslint .
 herb-format --check .
 herb-lint .
 bin/rubocop

@@ -12,8 +12,12 @@ window.addEventListener("appinstalled", () => {
 });
 
 document.addEventListener("click", async (event) => {
-  if (event.target.id !== "install-app-button") return;
-  if (!installPrompt) return;
+  if (event.target.id !== "install-app-button") {
+    return;
+  }
+  if (!installPrompt) {
+    return;
+  }
   const result = await installPrompt.prompt();
   if (result.outcome === "accepted") {
     installPrompt = null;
