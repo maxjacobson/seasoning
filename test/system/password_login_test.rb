@@ -48,6 +48,41 @@ class PasswordLoginTest < ApplicationSystemTestCase
     assert_content "Invalid email or password"
   end
 
+  test "the email is matched regardless of case and surrounding spaces" do
+    visit login_path
+
+    within "[data-test-id='password-section']" do
+      fill_in "Email", with: "  Donna@Example.com "
+      fill_in "Password", with: "halt-and-catch-fire-2024"
+      click_on "Sign in"
+    end
+
+    assert_content "No shows yet"
+  end
+
+  test "signing in without filling anything in" do
+    visit login_path
+
+    within "[data-test-id='password-section']" do
+      click_on "Sign in"
+    end
+
+    assert_content "Invalid email or password"
+  end
+
+  test "an account without a password cannot be signed into with a blank password" do
+    Human.create!(handle: "cam", email: "cam@example.com")
+
+    visit login_path
+
+    within "[data-test-id='password-section']" do
+      fill_in "Email", with: "cam@example.com"
+      click_on "Sign in"
+    end
+
+    assert_content "Invalid email or password"
+  end
+
   test "login page has both password and magic link sections" do
     visit login_path
 
