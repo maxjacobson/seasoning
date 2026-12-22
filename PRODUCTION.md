@@ -179,7 +179,7 @@ Traffic flows: Cloudflare → cloudflared → nginx (port 80) → Puma (Unix soc
 
 SSL is terminated by Cloudflare. The tunnel config lives at `/etc/cloudflared/config.yml`. nginx hardcodes `X-Forwarded-Proto: https` so Rails generates correct URLs despite receiving plain HTTP from cloudflared.
 
-`config.force_ssl` is intentionally disabled in `config/environments/production.rb` — SSL enforcement is handled by Cloudflare.
+Redirecting HTTP to HTTPS is handled by Cloudflare. In `config/environments/production.rb`, `config.assume_ssl` tells Rails that every request arrived over HTTPS, so `config.force_ssl` never redirects; it only adds the `Strict-Transport-Security` header and marks cookies as `Secure`. That means browsers will not send the session cookie over plain HTTP, so signing in only works through https://www.seasoning.tv, not by visiting the Pi directly over HTTP on the home network.
 
 ```sh
 # View tunnel logs
