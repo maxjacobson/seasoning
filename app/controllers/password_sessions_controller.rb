@@ -14,7 +14,7 @@ class PasswordSessionsController < ApplicationController
     human = Human.find_by(email: params[:email]&.strip&.downcase)
 
     if human&.authenticate(params[:password])
-      session[:human_id] = human.id
+      sign_in(human)
       redirect_to root_path, notice: "Signed in! Welcome back."
     else
       @magic_link = MagicLink.new

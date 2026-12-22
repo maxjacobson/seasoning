@@ -6,7 +6,7 @@ class MagicLinksController < ApplicationController
     @magic_link = MagicLink.active.find_by(token: params[:token])
 
     if (human = @magic_link&.recipient).present?
-      session[:human_id] = human.id
+      sign_in(human)
       @magic_link.destroy!
       redirect_to root_path, notice: "Signed in! Welcome back."
     end
