@@ -1,5 +1,20 @@
 # CRUD actions for magic links
 class MagicLinksController < ApplicationController
+  rate_limit to: 10,
+             within: 10.minutes,
+             only: :create,
+             name: "per-visitor",
+             store: RATE_LIMIT_STORE,
+             by: -> { client_ip },
+             with: -> { too_many_attempts(login_path) }
+  rate_limit to: 3,
+             within: 10.minutes,
+             only: :create,
+             name: "per-email",
+             store: RATE_LIMIT_STORE,
+             by: -> { MagicLink.new(email: params.dig(:magic_link, :email)).email },
+             with: -> { too_many_attempts(login_path) }
+
   def show
     authorize! { true }
 

@@ -23,6 +23,14 @@ class ApplicationController < ActionController::Base
     session[:human_id] = human.id
   end
 
+  def client_ip
+    request.headers["CF-Connecting-IP"].presence || request.remote_ip
+  end
+
+  def too_many_attempts(path)
+    redirect_to path, alert: "Too many attempts. Please wait a few minutes and try again."
+  end
+
   def redirect_apex_domain
     return unless request.host == "seasoning.tv"
 
