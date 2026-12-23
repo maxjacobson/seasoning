@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 env:
   RAILS_ENV: test
   CI: 1
@@ -15,6 +18,15 @@ env:
   RUBYOPT: "--enable=frozen-string-literal --debug=frozen-string-literal"
 
 jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx install zizmor==1.33.1
+      - run: zizmor .
+
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -36,6 +48,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1.349.0
         with:
@@ -46,7 +60,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-      - run: npm install -g npm && corepack enable npm
+      - run: corepack enable npm
       - run: npm clean-install
       - run: npm run playwright:install
       - run: bin/lint

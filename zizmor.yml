@@ -1,0 +1,8 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Every action is also pinned to an exact commit in
+        # .github/workflows/actions.lock, which the "Verify workflow pins"
+        # workflow checks on every change and weekly.
+        "*": ref-pin
