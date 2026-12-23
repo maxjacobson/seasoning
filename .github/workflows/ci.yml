@@ -50,6 +50,7 @@ jobs:
       - run: npm clean-install
       - run: npm run playwright:install
       - run: bin/lint
+      - run: bin/brakeman
       - run: bundle exec rake assets:precompile
       - run: bin/rails db:create db:schema:load
       - run: bin/rails test:all

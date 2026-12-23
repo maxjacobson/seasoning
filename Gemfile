@@ -21,6 +21,7 @@ gem "sucker_punch"
 gem "turbo-rails"
 
 group :development do
+  gem "brakeman"
   gem "letter_opener"
   gem "listen"
   gem "rubocop"
