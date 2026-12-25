@@ -1,6 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: "bundler"
+    allow:
+      - dependency-type: "all"
     directory: "/"
     cooldown:
       default-days: 7
@@ -10,6 +12,8 @@ updates:
       timezone: "America/New_York"
       day: "saturday"
   - package-ecosystem: "npm"
+    allow:
+      - dependency-type: "all"
     directory: "/"
     cooldown:
       default-days: 7
