@@ -42,5 +42,7 @@ module Seasoning
     config.action_controller.action_on_open_redirect = :raise
 
     config.action_dispatch.rescue_responses.merge!("ApplicationController::NotAuthorized" => :unauthorized)
+
+    config.yjit = false
   end
 end
