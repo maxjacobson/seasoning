@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'ruby/setup-ruby@v1.349.0'
+        - 'ruby/setup-ruby@v1.350.0'
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
@@ -27,8 +27,8 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'ruby/setup-ruby@v1.349.0':
-        ref: 'v1.349.0'
-        commit: 'sha1-d04e0ade5751d863a3a446549819cebffb0a6973'
+    'ruby/setup-ruby@v1.350.0':
+        ref: 'v1.350.0'
+        commit: 'sha1-f884dc15baee04711bdc8ba045734660bee089a8'
         owner_id: 210414
         repo_id: 231208785
