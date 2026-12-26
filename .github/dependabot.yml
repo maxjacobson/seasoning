@@ -4,8 +4,6 @@ updates:
     allow:
       - dependency-type: "all"
     directory: "/"
-    cooldown:
-      default-days: 7
     schedule:
       interval: "weekly"
       time: "05:30"
@@ -15,8 +13,6 @@ updates:
     allow:
       - dependency-type: "all"
     directory: "/"
-    cooldown:
-      default-days: 7
     schedule:
       interval: "weekly"
       time: "05:30"
@@ -28,8 +24,6 @@ updates:
           - "@herb-tools/*"
   - package-ecosystem: "github-actions"
     directory: "/"
-    cooldown:
-      default-days: 7
     schedule:
       interval: "weekly"
       time: "05:30"
