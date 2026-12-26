@@ -33,6 +33,29 @@ class EpisodePageTest < ApplicationSystemTestCase
     @my_show = MyShow.create!(human: @human, show: @show, status: "currently_watching")
   end
 
+  test "marking episode as seen on the episode page" do
+    MySeason.create!(human: @human, season: @season)
+
+    visit redeem_magic_link_path(@magic_link.token)
+    click_on "Halt and Catch Fire"
+    click_on "Season 1"
+    click_on "I/O"
+
+    assert_content "An episode of Halt and Catch Fire"
+
+    checkbox = first("input[type='checkbox'][name='watched']")
+
+    assert_not_predicate checkbox, :checked?
+    checkbox.click
+
+    assert_selector "#seen_form_episode_#{@episode.id} input[name='_method'][value='delete']", visible: :all
+
+    my_season = MySeason.find_by(human: @human, season: @season)
+
+    assert_includes my_season.watched_episode_numbers, 1
+    assert_current_path episode_path(@show.slug, @season.slug, @episode.episode_number)
+  end
+
   test "visiting episode page shows episode information" do
     visit redeem_magic_link_path(@magic_link.token)
     click_on "Halt and Catch Fire"
