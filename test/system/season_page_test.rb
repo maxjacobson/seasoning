@@ -84,9 +84,9 @@ class SeasonPageTest < ApplicationSystemTestCase
     checkbox = first("input[type='checkbox'][name='watched']")
 
     assert_not_predicate checkbox, :checked?
-    checkbox.check
+    checkbox.click
 
-    assert_content "I/O marked as seen"
+    assert_selector "#seen_form_episode_#{@episode1.id} input[name='_method'][value='delete']", visible: :all
 
     my_season = MySeason.find_by(human: @human, season: @season)
 
@@ -103,14 +103,46 @@ class SeasonPageTest < ApplicationSystemTestCase
     checkbox = first("input[type='checkbox'][name='watched']")
 
     assert_predicate checkbox, :checked?
-    checkbox.uncheck
+    checkbox.click
 
-    assert_content "I/O marked as not seen"
+    assert_no_selector "#seen_form_episode_#{@episode1.id} input[name='_method']", visible: :all
 
     my_season.reload
 
     assert_not_includes my_season.watched_episode_numbers, 1
     assert_includes my_season.watched_episode_numbers, 2
+  end
+
+  test "toggling an episode seen and not seen in a row" do
+    visit redeem_magic_link_path(@magic_link.token)
+    click_on "Halt and Catch Fire"
+    click_on "Season 1"
+
+    first("input[type='checkbox'][name='watched']").click
+
+    assert_selector "#watch-progress [role='progressbar'][aria-valuenow='33']"
+    assert_selector "#watch-progress", count: 1
+
+    find("#seen_form_episode_#{@episode1.id} input[type='checkbox']").click
+
+    assert_selector "#watch-progress [role='progressbar'][aria-valuenow='0']"
+    assert_selector "#watch-progress", count: 1
+
+    my_season = MySeason.find_by(human: @human, season: @season)
+
+    assert_not_includes my_season.watched_episode_numbers, 1
+  end
+
+  test "marking an episode keeps focus on its checkbox" do
+    visit redeem_magic_link_path(@magic_link.token)
+    click_on "Halt and Catch Fire"
+    click_on "Season 1"
+
+    checkbox = "#seen_form_episode_#{@episode2.id} input[type='checkbox']"
+    find(checkbox).click
+
+    assert_selector "#watch-progress [role='progressbar'][aria-valuenow='33']"
+    assert_selector "#{checkbox}:focus"
   end
 
   test "season page shows review section when authenticated" do
