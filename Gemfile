@@ -17,6 +17,7 @@ gem "propshaft"
 gem "puma"
 gem "rails"
 gem "rails_autolink"
+gem "strong_migrations"
 gem "sucker_punch"
 gem "turbo-rails"
 
