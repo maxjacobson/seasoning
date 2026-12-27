@@ -2,6 +2,7 @@
 
 set -e
 
+node_modules/.bin/playwright install
 bin/rails css:build
 bin/rails javascript:build
 
