@@ -203,4 +203,32 @@ class RefreshShowTest < ActiveSupport::TestCase
 
     assert_nil show.tmdb_last_refreshed_at
   end
+
+  test "records the country the show comes from" do
+    show = Show.create!(title: "Halt and Catch Fire", slug: "halt-and-catch-fire", tmdb_tv_id: 59_659)
+
+    stub_request(:get, "https://api.themoviedb.org/3/tv/59659?api_key=xxxx")
+      .to_return(
+        status: 200,
+        body: Rails.root.join("test/webmock/tmdb/halt-and-catch-fire.json").read
+      )
+
+    (1..4).each do |season_number|
+      stub_request(:get, "https://api.themoviedb.org/3/tv/59659/season/#{season_number}?api_key=xxxx")
+        .to_return(
+          status: 200,
+          body: Rails.root.join("test/webmock/tmdb/halt-and-catch-fire-season-#{season_number}.json").read
+        )
+    end
+
+    stub_request(:get, "https://api.themoviedb.org/3/tv/59659/watch/providers?api_key=xxxx&watch_region=US")
+      .to_return(
+        status: 200,
+        body: Rails.root.join("test/webmock/tmdb/halt-and-catch-fire-watch-providers.json").read
+      )
+
+    RefreshShow.call(show)
+
+    assert_equal ["US"], show.reload.origin_countries
+  end
 end

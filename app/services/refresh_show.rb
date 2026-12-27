@@ -11,6 +11,7 @@ RefreshShow = lambda { |show|
       tmdb_poster_path: details.poster_path,
       tmdb_next_refresh_at: Show.refresh_interval(details),
       first_air_date: details.first_air_date,
+      origin_countries: details.origin_country,
       tmdb_last_refreshed_at: Time.zone.now,
       orphaned: false
     )

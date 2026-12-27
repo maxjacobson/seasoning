@@ -20,6 +20,7 @@ module TMDB
       details = @client.tv_details(59_659)
 
       assert_equal 0, details.popularity
+      assert_equal ["US"], details.origin_country
       assert_request_requested request
     end
 
