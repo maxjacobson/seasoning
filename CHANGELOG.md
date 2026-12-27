@@ -4,6 +4,7 @@ As mentioned on [the credits page](/credits), this whole thing is open source, s
 
 But here's some highlights of when things happened.
 
+1. **December 27, 2026** — When two search results have the same name (like the UK and US Taskmaster), each now shows a country code next to the year so you can pick the right one
 1. **December 26, 2026** — Checking or unchecking an episode now updates your season progress without scrolling you back to the top of the page
 1. **December 22, 2026** — Changing your password now signs you out everywhere else: when you set or change a password, any other browser or device that was signed in to your account has to sign in again, while the one you made the change from stays signed in. So if you change your password because you think someone else got into your account, they are locked out. If you have a password, you will need to sign in once more after this update
 1. **December 22, 2026** — Changing your password now asks for your current one: if you already have a password, the change password page has a "Current password" field, and the change is only saved when it matches. Setting a password for the first time works as before

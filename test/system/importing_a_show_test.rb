@@ -59,6 +59,8 @@ class ImportingAShowTest < ApplicationSystemTestCase
 
     assert_predicate show.show_providers.count, :positive?, "Importing a show should also ingest its watch providers"
 
+    assert_equal ["US"], show.origin_countries, "Importing a show should record where it comes from"
+
     assert_equal "/shows/halt-and-catch-fire", page.current_path
 
     select "Currently watching"

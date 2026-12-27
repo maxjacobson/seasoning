@@ -53,6 +53,7 @@ class SearchingTest < ApplicationSystemTestCase
     # Should be on search page showing database results
     assert_equal "/search", page.current_path
     assert_content "Halt and Catch Fire"
+    assert_no_selector "a[data-test-id='imported-show-59659'] .result-card__country"
 
     # Should show TMDB fallback link
     assert_content "Not seeing what you're looking for?"
@@ -73,8 +74,26 @@ class SearchingTest < ApplicationSystemTestCase
 
     # Should show TMDB results
     assert_content "Zoey's Extraordinary Playlist"
+    assert_no_selector "button[data-test-id='import-show-82815'] .result-card__country"
     # Should NOT show TMDB fallback link (no database results)
     assert_no_content "Not seeing what you're looking for?"
+  end
+
+  test "showing origin countries only when two results share a title" do
+    stub_request(:get, "https://api.themoviedb.org/3/search/tv?api_key=xxxx&query=taskmaster")
+      .to_return(
+        status: 200,
+        body: Rails.root.join("test/webmock/tmdb/search-taskmaster.json").read
+      )
+
+    visit redeem_magic_link_path(@magic_link.token)
+
+    fill_in "Search", with: "taskmaster"
+    click_on "Search"
+
+    assert_selector "button[data-test-id='import-show-63404'] .result-card__country", text: "GB"
+    assert_selector "button[data-test-id='import-show-78841'] .result-card__country", text: "US"
+    assert_no_selector "button[data-test-id='import-show-219341'] .result-card__country"
   end
 
   test "searching with tmdb=1 bypasses database and shows TMDB results" do
@@ -99,14 +118,16 @@ class SearchingTest < ApplicationSystemTestCase
       title: "The Office",
       slug: "the-office-us",
       tmdb_tv_id: 6594,
-      first_air_date: Date.new(2005, 3, 24)
+      first_air_date: Date.new(2005, 3, 24),
+      origin_countries: ["US"]
     )
 
     show_uk = Show.create!(
       title: "The Office",
       slug: "the-office-uk",
       tmdb_tv_id: 85_371,
-      first_air_date: Date.new(2001, 7, 9)
+      first_air_date: Date.new(2001, 7, 9),
+      origin_countries: ["GB"]
     )
 
     # Add at least one season and episode to each show so the view can render properly
@@ -136,5 +157,24 @@ class SearchingTest < ApplicationSystemTestCase
     assert_content "The Office"
     # Should have two results
     assert_equal 2, page.all("a[data-test-id^='imported-show-']").count
+
+    assert_selector "a[data-test-id='imported-show-6594'] .result-card__country", text: "US"
+    assert_selector "a[data-test-id='imported-show-85371'] .result-card__country", text: "GB"
+  end
+
+  test "showing every origin country when a show comes from more than one" do
+    Show.create!(title: "The Bridge", slug: "the-bridge-my-sg", tmdb_tv_id: 84_738, origin_countries: ["MY", "SG"])
+
+    Show.create!(title: "The Bridge", slug: "the-bridge-us", tmdb_tv_id: 47_141, origin_countries: ["US"])
+
+    visit redeem_magic_link_path(@magic_link.token)
+
+    fill_in "Search", with: "The Bridge"
+    click_on "Search"
+
+    card = find("a[data-test-id='imported-show-84738']")
+
+    assert_equal ["MY", "SG"], card.all(".result-card__country").map(&:text)
+    assert_selector "a[data-test-id='imported-show-47141'] .result-card__country", text: "US"
   end
 end

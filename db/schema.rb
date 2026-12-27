@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -189,6 +189,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_100000) do
   create_table "shows", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "first_air_date", comment: "What date did this show first air?"
+    t.string "origin_countries", default: [], null: false, comment: "ISO 3166-1 country codes from TMDB", array: true
     t.boolean "orphaned", default: false, null: false, comment: "No longer present in the TMDB API response"
     t.string "slug", null: false, comment: "The show's title, in slug form, to go in a URL"
     t.string "sort_by_title", null: false, comment: "The show's title normalized for sorting (strips leading articles like 'The', 'A', 'An')"

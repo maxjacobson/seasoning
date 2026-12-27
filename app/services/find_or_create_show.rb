@@ -3,6 +3,7 @@ FindOrCreateShow = lambda { |tmdb_show|
   show ||= Show.create!(
     first_air_date: tmdb_show.first_air_date,
     title: tmdb_show.name,
+    origin_countries: tmdb_show.origin_country,
     tmdb_tv_id: tmdb_show.id,
     tmdb_poster_path: tmdb_show.poster_path,
     tmdb_next_refresh_at: Show.refresh_interval(tmdb_show),

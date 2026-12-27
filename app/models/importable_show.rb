@@ -18,6 +18,8 @@ class ImportableShow
 
   delegate :name, to: :result
 
+  delegate :origin_country, to: :result
+
   attr_reader :already_imported_show
 
   def poster_url

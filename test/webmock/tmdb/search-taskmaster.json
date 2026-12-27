@@ -1,0 +1,55 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/4HK7iRrroCh71cbNFBF4HEJakGG.jpg",
+      "genre_ids": [35],
+      "id": 63404,
+      "origin_country": ["GB"],
+      "original_language": "en",
+      "original_name": "Taskmaster",
+      "overview": "Greg Davies is the Taskmaster, and with the help of his ever-loyal assistant Alex Horne, they will set out to test the wiles, wit, wisdom and skills of five hyper-competitive comedians. Who will be crowned the Taskmaster champion?",
+      "popularity": 33.6146,
+      "poster_path": "/3dD3EdDy3Br06YU6j40ddVH7EVW.jpg",
+      "first_air_date": "2015-07-28",
+      "name": "Taskmaster",
+      "vote_average": 8.309,
+      "vote_count": 259
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/stdEajhNVObZIX1mviGZZUvlMKF.jpg",
+      "genre_ids": [35, 10764],
+      "id": 219341,
+      "origin_country": ["AU"],
+      "original_language": "en",
+      "original_name": "Taskmaster Australia",
+      "overview": "Tough-love Taskmaster Tom Gleeson and his trusty assistant Tom Cashman put a batch of Aussie battlers through their paces!",
+      "popularity": 12.7054,
+      "poster_path": "/hi4DwxzvtJ7xMbKxQw7REB4YOYb.jpg",
+      "first_air_date": "2023-02-02",
+      "name": "Taskmaster Australia",
+      "vote_average": 7.0,
+      "vote_count": 23
+    },
+    {
+      "adult": false,
+      "backdrop_path": "/vrb0tb3irvS8VX4rX2eM85NJJa3.jpg",
+      "genre_ids": [35],
+      "id": 78841,
+      "origin_country": ["US"],
+      "original_language": "en",
+      "original_name": "Taskmaster",
+      "overview": "Reggie Watts hosts a game show like no other, where contestants compete in a series of incredibly taxing and strange challenges under his harsh judgment.",
+      "popularity": 4.3041,
+      "poster_path": "/tegqiCAKvPzE2DupizPGeY8iDub.jpg",
+      "first_air_date": "2018-04-27",
+      "name": "Taskmaster",
+      "vote_average": 4.4,
+      "vote_count": 13
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 3
+}

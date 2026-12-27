@@ -4,6 +4,7 @@ module TMDB
     attribute :id, Types::Integer
     attribute :in_production, Types::Bool
     attribute :name, Types::String
+    attribute :origin_country, Types::Array.of(Types::String).default([].freeze)
     attribute :number_of_episodes, Types::Integer
     attribute :number_of_seasons, Types::Integer
     attribute :popularity, Types::Coercible::Float
